@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Note Organizer</title>
+    <!-- Fonts: Inter for that premium SaaS feel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Remixed Icons for cleaner look (using FontAwesome for now as per previous, but styled minimally) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon"><i class="fa-solid fa-shapes"></i></div>
+                    <span class="logo-text">Lumina</span>
+                </div>
+                <!-- <button class="sidebar-toggle" id="sidebar-toggle"><i class="fa-solid fa-bars"></i></button> -->
+            </div>
+
+            <div class="sidebar-actions">
+                <button id="add-note-btn" class="primary-btn">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>New Note</span>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <h3 class="nav-label">Library</h3>
+                    <ul id="category-list">
+                        <li data-category="All" class="active">
+                            <i class="fa-regular fa-clone"></i>
+                            <span>All Notes</span>
+                        </li>
+                        <li data-category="Favorites">
+                            <i class="fa-regular fa-star"></i>
+                            <span>Favorites</span>
+                            <!-- Feature idea for later -->
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <h3 class="nav-label">Tags</h3>
+                    <ul id="tag-list"> <!-- Using existing categories as tags visually -->
+                        <li data-category="Work"><span class="tag-dot work"></span>Work</li>
+                        <li data-category="Personal"><span class="tag-dot personal"></span>Personal</li>
+                        <li data-category="Study"><span class="tag-dot study"></span>Study</li>
+                        <li data-category="Finance"><span class="tag-dot finance"></span>Finance</li>
+                        <li data-category="Ideas"><span class="tag-dot ideas"></span>Ideas</li>
+                    </ul>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button id="theme-toggle" class="icon-btn theme-btn" aria-label="Toggle Theme">
+                    <i class="fa-regular fa-moon"></i>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-bar">
+                <div class="search-wrapper">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="search-input" placeholder="Search notes..." autocomplete="off">
+                    <div class="search-shortcut">Ctrl K</div>
+                </div>
+
+                <div class="top-actions">
+                    <div id="status-bar" class="status-indicator"></div>
+                    <!-- user profile placeholder could go here -->
+                </div>
+            </header>
+
+            <!-- Split View: List & Editor -->
+            <div class="content-split">
+
+                <!-- Notes List Column -->
+                <section class="notes-list-panel" id="notes-list-panel">
+                    <div class="panel-header">
+                        <h2 id="current-category-title">All Notes</h2>
+                        <div class="sort-options">
+                            <span class="sort-label">Recent</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                    </div>
+
+                    <div class="notes-grid" id="notes-container">
+                        <!-- Example Note Card for structure reference (JSS renders this) -->
+                        <!-- 
+                        <div class="note-card">
+                            <h4 class="note-title">Project Delta Specs</h4>
+                            <p class="note-preview">The specifications for the new...</p>
+                            <div class="note-meta">
+                                <span class="badge">Work</span>
+                                <span class="date">2h ago</span>
+                            </div>
+                        </div> 
+                        -->
+                    </div>
+                </section>
+
+                <!-- Editor Column (Overlay on mobile, Split on Desktop) -->
+                <section class="editor-panel empty" id="editor-panel">
+                    <!-- Empty State (Initially Visible) -->
+                    <div class="empty-state-content" id="empty-state">
+                        <div class="empty-icon"><i class="fa-regular fa-file-lines"></i></div>
+                        <h3>Select a note to view</h3>
+                        <p>Choose a note from the list or create a new one to get started.</p>
+                    </div>
+
+                    <!-- Actual Editor (Hidden by default) -->
+                    <div class="editor-content" id="editor-content" style="display: none;">
+                        <div class="editor-header">
+                            <div class="date-updated" id="note-date">Last edited on...</div>
+                            <div class="editor-actions">
+                                <span id="last-saved" class="save-status">Saved</span>
+                                <button id="mic-btn" class="icon-btn" title="Voice Typing">
+                                    <i class="fa-solid fa-microphone"></i>
+                                </button>
+                                <button id="delete-btn" class="icon-btn danger" title="Delete Quote">
+                                    <i class="fa-regular fa-trash-can"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="editor-body">
+                            <input type="text" id="note-title" placeholder="Untitled Note" spellcheck="false">
+                            <div class="tags-input-area">
+                                <span id="note-category-badge" class="badge">Uncategorized</span>
+                            </div>
+                            <textarea id="note-content" placeholder="Start typing..." spellcheck="false"></textarea>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
